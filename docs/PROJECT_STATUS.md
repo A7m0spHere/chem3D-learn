@@ -1,12 +1,18 @@
 # PROJECT_STATUS.md
 
 > 项目当前状态快照。供 Codex 每次开工前快速了解全局。
-> 最后更新：2026-10-07（待办清零批次：T-041 全部子项收口、T-043 全量闭环、three chunk 隔离 + 体积守卫落地，D-054 / D-055）
+> 最后更新：2026-10-23（T-045：Sites 同步上游 `7d2e364` 并重新发布；产品开发进度仍见 2026-10-07 快照）
 > 上一次实质进展更新：2026-10-06（批次 B + 批次 C：T-043 遗留缺陷④修复闭环、T-041-B/D 收口、D-053 基线收口决策、C-1 TeachingHtml、C-2 晶体样板合并）
 
 ## 一句话定位
 
 Chem3D Learn / 结构化学 3D 学习站 —— 面向中国高中生和化学教师课堂演示的前端优先 3D 结构化学学习网站。详见 `docs/PROJECT_BRIEF.md`。
+
+## 最近部署（2026-10-23）
+
+- **Sites**：已将原站点源码从 `f31a6e3` 快进同步到 `origin/main@7d2e364`，重新构建并发布至 <https://chem3d-learn.a7m0sphere.chatgpt.site>；平台返回 `succeeded`，访问权限保持仅所有者。正式公开入口仍为 GitHub Pages（D-025）。
+- **验证**：`npm run test:sites`（含 TypeScript / Vite build、体积守卫、SPA fallback）3/3，lint 通过，logic 163/163；本地浏览器首页与 NH₃ 3D 模块显示正常。线上发布由 Sites 状态确认，未进行登录后的线上浏览器验收。
+- **范围**：仅部署既有上游前端并记录结果，没有修改业务代码、依赖或视觉基线；版本及部署 ID 见 `docs/HANDOFF.md`。
 
 ## 当前阶段（2026-10-07 快照）
 

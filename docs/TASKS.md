@@ -9,7 +9,7 @@
 
 ## 进行中
 
-（暂无。最近收口：2026-10-07——T-041 全部子项收口（C：notesZh 接入）、T-043 全量闭环（Phase 4 按 D-053 以 verify 收口）、体检第三梯队第二批优先项 three chunk 隔离 + 体积守卫落地（D-055）。）
+（暂无。最近收口：2026-10-23——T-045 Sites 同步上游并重新发布；T-044 仍为下一项开发任务。）
 
 ## 待办（按优先级）
 
@@ -90,3 +90,4 @@
 | T-043 | 3D 标签/标注体系全量审计与修复整体闭环（Phase 2 三缺陷 + 遗留缺陷④ + Phase 3 守卫 + Phase 4 按 D-053 verify 收口） | 2026-10-07 | 台账 `docs/LABEL_AUDIT_20260930.md`；收口 commits `f95ba63` / `5139ff8` 前后链；verify run `37646183162` 全绿 |
 | T-041 | Code review 收口全部子项（A 门禁 / B 移动端画布 + 推荐卡标题 / C notesZh 接入 / D 测试时序） | 2026-10-07 | A：PR #7；B：批次 A；C：`5139ff8` + D-054；D：`8c92fba` |
 | T-044 前置项 | three chunk 函数式 manualChunks 隔离 + 构建体积守卫（D-055；从体检第三梯队第二批拆出先做） | 2026-10-07 | `6d1a591`；守卫随 build/build:pages 进 CI |
+| T-045 | Sites 同步 `origin/main@7d2e364` 并重新发布，保留原访问权限 | 2026-10-23 | Sites 部署 `appgdep_6adb79c39e008191a1fdb701ba371a4c` succeeded；验证与版本 ID 见 HANDOFF |
