@@ -38,7 +38,41 @@ npm run dev
 npm test
 ```
 
-默认端口为 `4000`，可通过 `PORT` 环境变量覆盖。跨域来源默认 `*`，可通过 `CORS_ORIGIN` 环境变量覆盖 API 响应的 `Access-Control-Allow-Origin`。
+## 监听地址与跨域策略
+
+默认只监听本机回环地址 `127.0.0.1:4000`——本地练习和课堂演示不会把服务暴露到局域网或公网。启动日志会输出真实监听地址、访问级别与 CORS 策略：
+
+```text
+Chem3D Learn backend listening on http://127.0.0.1:4000
+监听范围：仅本机可访问（需要 LAN / 公网访问时请显式设置 HOST）
+跨域策略：CORS_ORIGIN=*（只读 GET/OPTIONS API，不含凭据；未来带凭据的接口不得复用该默认值）
+```
+
+环境变量：
+
+| 变量 | 默认 | 说明 |
+| --- | --- | --- |
+| `PORT` | `4000` | HTTP 监听端口（非法值回退默认） |
+| `HOST` | `127.0.0.1` | 监听地址；公开部署必须显式设置，例如 `HOST=0.0.0.0` |
+| `CORS_ORIGIN` | `*` | API 响应的 `Access-Control-Allow-Origin` |
+
+部署示例：
+
+```bash
+# 本地联调（默认，仅本机可访问）
+npm start
+
+# 课堂局域网演示：显式放开到所有网卡
+HOST=0.0.0.0 npm start
+```
+
+```powershell
+# Windows PowerShell 等价写法
+$env:HOST = '0.0.0.0'
+npm start
+```
+
+CORS 边界：默认 `*` 只对当前这份「只读 GET/OPTIONS、不含凭据（无 cookie、无登录态）」的教学 API 成立。未来一旦出现带凭据的接口，必须改为按来源配置，不得复用该默认值；测试已锁定响应不携带 `Access-Control-Allow-Credentials`。
 
 ## Error Handling
 

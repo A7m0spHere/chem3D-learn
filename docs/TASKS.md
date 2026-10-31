@@ -9,7 +9,7 @@
 
 ## 进行中
 
-（暂无。最近收口：2026-10-23——T-045 Sites 同步上游并重新发布；T-044 仍为下一项开发任务。）
+（暂无。最近收口：2026-10-31——GH-15 issue #15 后端监听地址与 CORS 暴露面收敛（D-056）；2026-10-23——T-045 Sites 同步上游并重新发布；T-044 仍为下一项开发任务。）
 
 ## 待办（按优先级）
 
@@ -91,3 +91,4 @@
 | T-041 | Code review 收口全部子项（A 门禁 / B 移动端画布 + 推荐卡标题 / C notesZh 接入 / D 测试时序） | 2026-10-07 | A：PR #7；B：批次 A；C：`5139ff8` + D-054；D：`8c92fba` |
 | T-044 前置项 | three chunk 函数式 manualChunks 隔离 + 构建体积守卫（D-055；从体检第三梯队第二批拆出先做） | 2026-10-07 | `6d1a591`；守卫随 build/build:pages 进 CI |
 | T-045 | Sites 同步 `origin/main@7d2e364` 并重新发布，保留原访问权限 | 2026-10-23 | Sites 部署 `appgdep_6adb79c39e008191a1fdb701ba371a4c` succeeded；验证与版本 ID 见 HANDOFF |
+| GH-15 | GitHub issue #15：后端默认仅监听 `127.0.0.1` + `HOST` 显式公开 + 启动日志/CORS 边界/HTTP 测试收敛（D-056） | 2026-10-31 | 见 HANDOFF 与 D-056；backend 测试 33/33 |

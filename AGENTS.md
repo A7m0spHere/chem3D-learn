@@ -295,7 +295,7 @@ npm run preview      # preview the production build
 
 ```bash
 cd backend
-npm start            # node src/server.js, default port 4000
+npm start            # node src/server.js, default 127.0.0.1:4000 (local-only; set HOST for LAN/public)
 npm run dev          # node --watch src/server.js
 npm test             # node --test (node:test runner, no install needed)
 ```
@@ -320,7 +320,8 @@ The `video/` project is a standalone Remotion project. It is **not** part of the
 | Scope | Variable | Default / purpose |
 | --- | --- | --- |
 | backend | `PORT` | `4000`，HTTP 监听端口 |
-| backend | `CORS_ORIGIN` | `*`，覆盖 API 的 `Access-Control-Allow-Origin` |
+| backend | `HOST` | `127.0.0.1`，HTTP 监听地址（默认仅本机）；LAN/公网部署必须显式设置，如 `0.0.0.0` |
+| backend | `CORS_ORIGIN` | `*`，覆盖 API 的 `Access-Control-Allow-Origin`；仅对只读、不含凭据的教学 API 成立（D-056） |
 | frontend tests | `PLAYWRIGHT_CHANNEL` | 未设置时使用 Playwright 默认 Chromium；当前 Windows 可设为 `chrome` |
 | frontend tests | `PLAYWRIGHT_PORT` | 未设置时按进程 ID 计算本地 Vite 测试端口 |
 | video capture | `CHEM3D_CAPTURE_URL` | `http://127.0.0.1:5173`，真实前端素材采集地址 |

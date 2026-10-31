@@ -1,7 +1,7 @@
 # PROJECT_STATUS.md
 
 > 项目当前状态快照。供 Codex 每次开工前快速了解全局。
-> 最后更新：2026-10-23（T-045：Sites 同步上游 `7d2e364` 并重新发布；产品开发进度仍见 2026-10-07 快照）
+> 最后更新：2026-10-31（GH-15：GitHub issue #15 后端监听地址与 CORS 暴露面收敛，D-056；产品开发进度仍见 2026-10-07 快照）
 > 上一次实质进展更新：2026-10-06（批次 B + 批次 C：T-043 遗留缺陷④修复闭环、T-041-B/D 收口、D-053 基线收口决策、C-1 TeachingHtml、C-2 晶体样板合并）
 
 ## 一句话定位
@@ -37,8 +37,8 @@ Chem3D Learn / 结构化学 3D 学习站 —— 面向中国高中生和化学�
 - `organicBuilderNomenclature.ts` 为 1959 行；`knownOrganicMolecules` 当前为 **16** 个。新增或删除条目时必须同步 T-001 表驱动测试的中文名期望表。
 - `ModuleDetailPage.tsx` 的专题控制状态由 `useCrystalControls` / `useOrganicPlanarControls` / `useBondingControls` 三个 typed hook 管理，通过 `deriveViewerKind` / `viewerRegistry` 统一分发 viewer、toolbar、panel。
 - **分包现状（D-055，2026-10-07 实测）**：`vite.config.ts` 函数式 manualChunks——three 家族 → 稳定命名 `three` chunk（847.6 KB / gzip 229.2），react / react-dom / vite `__vitePreload` 助手 → `react-vendor`（144.7 KB / gzip 46.6），首页入口 215.0 KB / gzip 69.0；构建由 `scripts/check-bundle-budget.mjs` 体积守卫把守（three ≤1100/310 KB、其余单 chunk ≤260/80 KB，随 build / build:pages 进 CI）。
-- 测试基线：logic **163 / 163**、ESLint 零警告、`tsc --noEmit` 通过（2026-10-07 于 Windows 复跑）；`test:production`（含 prefetch 回归 + 体积守卫）**4 / 4**（chrome 通道）；Linux 基线 78 张由 CI 维护，2026-10-07 verify 全绿（run `37646183162`）；darwin 78 张为历史遗留待清理；backend 最近记录 22 / 22。
-- 后端提供 `/health`、`/api/molecules`、`/api/molecules/:id` 及 `/api/structures` 别名；前端当前没有调用后端 API。
+- 测试基线：logic **163 / 163**、ESLint 零警告、`tsc --noEmit` 通过（2026-10-07 于 Windows 复跑）；`test:production`（含 prefetch 回归 + 体积守卫）**4 / 4**（chrome 通道）；Linux 基线 78 张由 CI 维护，2026-10-07 verify 全绿（run `37646183162`）；darwin 78 张为历史遗留待清理；backend 最近记录 **33 / 33**（含 issue #15 监听/CORS 新增用例，2026-10-31）。
+- 后端提供 `/health`、`/api/molecules`、`/api/molecules/:id` 及 `/api/structures` 别名；前端当前没有调用后端 API。后端默认仅监听 `127.0.0.1`，LAN/公网部署必须显式设置 `HOST`；启动日志输出真实监听地址、访问级别与 CORS 策略（D-056）。
 - `video/` 配置为 1950 帧、30 fps，即 65 秒演示视频。
 
 ## 关键里程碑速览
