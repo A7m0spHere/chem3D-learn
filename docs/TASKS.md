@@ -1,6 +1,6 @@
 # TASKS.md
 
-> 待办任务清单。供 Claude Code / Codex 领取任务、同步状态。
+> 任务状态、优先级、验收标准和完成索引的权威位置；项目现状见 [PROJECT_STATUS.md](PROJECT_STATUS.md)，长期方向见 [ROADMAP.md](ROADMAP.md)。
 > 状态取值：`待办` / `进行中` / `已完成` / `搁置`。
 > 领取任务前请先读 `docs/PROJECT_STATUS.md` 和 `docs/HANDOFF.md`。
 > 2026-08-27 整理：已完成任务的完整记录（实现内容、验证数字、commit 明细）移至 `docs/archive/TASKS_ARCHIVE_20260827.md`，本文件只保留待办、搁置与完成索引。
@@ -9,13 +9,13 @@
 
 ## 进行中
 
-（暂无。最近收口：2026-10-31——GH-15 issue #15 后端监听地址与 CORS 暴露面收敛（D-056）；2026-10-23——T-045 Sites 同步上游并重新发布；T-044 仍为下一项开发任务。）
+（暂无。）
 
 ## 待办（按优先级）
 
 ### T-044 体检第三梯队第二批（余项）
 
-- **来源**：2026-10-06 体检第三梯队清单（见 HANDOFF 前序与批次 C 记录）；优先项「three chunk 函数式 manualChunks 隔离 + CI 体积守卫」已于 2026-10-07 完成（D-055），本任务承接其余四项。
+- **来源**：2026-10-06 体检第三梯队清单；优先项「three chunk 函数式 manualChunks 隔离 + CI 体积守卫」已于 2026-10-07 完成（D-055），本任务承接其余四项。
 - **范围**（各项独立小提交，可分批领取）：
   1. `ModuleDetailPage.tsx` 的 `viewerRegistry` 表格化——当前 registry 对象内嵌大段 JSX 渲染函数，收敛为声明式表结构，行为逐字不变；
   2. `ChemCanvas` wrapper 体检——评估 3D Canvas 使用点是否收敛统一包装器（对照 CrystalSceneCanvas / TeachingHtml 的既有合并模式）；
@@ -52,6 +52,7 @@
 | T-000 | AI 协作规范交付收口 | 2026-07-25 | `6a5361e` |
 | T-ERR | ViewerErrorBoundary 故障边界与验收 | 2026-07-25 | `bade1aa` |
 | T-DOC-001 | 治理文档事实校正 | 2026-07-25 | — |
+| T-DOC-002 | Agent 指令与治理文档审计、职责收敛 | 2026-11-03 | D-057 |
 | T-001 | 有机分子全量回归测试与命名边界 | 2026-07-25 | `e15d592` |
 | T-002 | ModuleDetailPage 状态拆解为 3 个控制 hook | 2026-07-25 | — |
 | T-003 | 后端启动守卫与畸形 URL P0 修复 + 集成测试 | 2026-07-25 | — |
@@ -90,5 +91,5 @@
 | T-043 | 3D 标签/标注体系全量审计与修复整体闭环（Phase 2 三缺陷 + 遗留缺陷④ + Phase 3 守卫 + Phase 4 按 D-053 verify 收口） | 2026-10-07 | 台账 `docs/LABEL_AUDIT_20260930.md`；收口 commits `f95ba63` / `5139ff8` 前后链；verify run `37646183162` 全绿 |
 | T-041 | Code review 收口全部子项（A 门禁 / B 移动端画布 + 推荐卡标题 / C notesZh 接入 / D 测试时序） | 2026-10-07 | A：PR #7；B：批次 A；C：`5139ff8` + D-054；D：`8c92fba` |
 | T-044 前置项 | three chunk 函数式 manualChunks 隔离 + 构建体积守卫（D-055；从体检第三梯队第二批拆出先做） | 2026-10-07 | `6d1a591`；守卫随 build/build:pages 进 CI |
-| T-045 | Sites 同步 `origin/main@7d2e364` 并重新发布，保留原访问权限 | 2026-10-23 | Sites 部署 `appgdep_6adb79c39e008191a1fdb701ba371a4c` succeeded；验证与版本 ID 见 HANDOFF |
-| GH-15 | GitHub issue #15：后端默认仅监听 `127.0.0.1` + `HOST` 显式公开 + 启动日志/CORS 边界/HTTP 测试收敛（D-056） | 2026-10-31 | 见 HANDOFF 与 D-056；backend 测试 33/33 |
+| T-045 | Sites 同步 `origin/main@7d2e364` 并重新发布，保留原访问权限 | 2026-10-23 | Sites 部署 `appgdep_6adb79c39e008191a1fdb701ba371a4c` succeeded；验证见 [PROJECT_STATUS.md](PROJECT_STATUS.md) |
+| GH-15 | GitHub issue #15：后端默认仅监听 `127.0.0.1` + `HOST` 显式公开 + 启动日志/CORS 边界/HTTP 测试收敛（D-056） | 2026-10-31 | D-056；backend 测试 33/33 |

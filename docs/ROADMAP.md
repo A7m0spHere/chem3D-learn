@@ -1,5 +1,7 @@
 # ROADMAP.md
 
+> 本文件记录长期方向和历史规划，不是实时任务清单或已发布版本的时间表。当前产品状态见 [PROJECT_STATUS.md](PROJECT_STATUS.md)，任务状态、优先级和验收见 [TASKS.md](TASKS.md)。下列 v0.x / v1.0 是早期规划标签，与实际发布版本不一一对应。
+
 ## v0.1 - Project Harness
 
 - Establish project documentation.
@@ -55,7 +57,9 @@
 - Reduce misleading placeholders where real 3D data is absent.
 - Review Chinese teaching copy and visual hierarchy.
 
-## Current - Label/Annotation Hardening (T-043)
+## Historical - Label/Annotation Hardening (T-043)
+
+T-043 已完成；以下保留当时的计划语境，当前记录见 [任务索引](TASKS.md)。
 
 - Complete the label-system audit-and-fix arc: the Phase 1 audit ledger is `docs/LABEL_AUDIT_20260930.md` (three confirmed defects: fullscreen scene-label overlap, Ren3 legend/note occlusion, polarity atom-label overlap).
 - Phase 2 fixes them system by system; per-system guard assertions follow the ledger's methodology notes.
@@ -70,7 +74,9 @@
 - Confirm build, lint, and tests where available.
 - Document known limitations and future backend needs.
 
-## Later - Backend Support Layer
+## Historical - Backend Support Layer
+
+后端只读配套层现已存在；当前状态见 [PROJECT_STATUS.md](PROJECT_STATUS.md)，以下保留原规划。
 
 - Design backend from the finalized frontend data and page needs.
 - Keep initial backend read-only and minimal.
